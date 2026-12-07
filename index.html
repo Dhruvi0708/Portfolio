@@ -137,8 +137,10 @@ body{isolation:isolate}
 @keyframes journey-stardust{from{opacity:.42;transform:scale(.99)}to{opacity:.78;transform:scale(1.045)}}
 .journey-signature{position:absolute;inset:0;z-index:2;display:grid;place-items:center;transition:opacity .75s cubic-bezier(.28,.06,.43,1),transform .9s cubic-bezier(.24,.22,.46,1);pointer-events:none}
 .journey-signature svg{width:min(91vw,940px);max-height:70svh;overflow:visible;fill:none;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 5px 13px #7c48a643) drop-shadow(0 0 10px #fff)}
-.journey-script,.journey-dots,.journey-heart,.journey-underline{stroke-dasharray:1;stroke-dashoffset:1;animation:journey-write 2.25s cubic-bezier(.35,.08,.37,1) .12s forwards}
-.journey-script{stroke:url(#journey-ink);stroke-width:5.4}
+.journey-initial,.journey-script,.journey-dots,.journey-heart,.journey-underline{stroke-dasharray:1;stroke-dashoffset:1;animation:journey-write 2.25s cubic-bezier(.35,.08,.37,1) .12s forwards}
+.journey-initial,.journey-script{stroke:url(#journey-ink);stroke-width:5.4}
+.journey-initial{animation-duration:.63s}
+.journey-script{animation-duration:1.77s;animation-delay:.60s}
 .journey-dots{stroke:#7e51b5;stroke-width:4.7;animation-duration:.32s;animation-delay:1.99s}
 .journey-heart{stroke:#b95394;stroke-width:4.8;animation-duration:.53s;animation-delay:2.04s}
 .journey-underline{stroke:#a277c6;stroke-width:2.9;animation-duration:.53s;animation-delay:2.04s}
@@ -298,15 +300,16 @@ html.dream-landing main{animation:dream-land .65s ease both}
 <div class="dream-journey" role="dialog" aria-modal="true" aria-label="Journey to the portfolio" hidden>
   <div class="journey-sky" aria-hidden="true"></div>
   <div class="journey-stardust" aria-hidden="true"></div>
-  <div class="journey-signature" aria-hidden="true"><svg viewBox="0 0 650 250" role="img" aria-label="Dhruviii with a heart">
+  <div class="journey-signature" aria-hidden="true"><svg viewBox="0 0 735 250" role="img" aria-label="Dhruviii with a heart">
       <defs>
-        <linearGradient id="journey-ink" x2="1" y2=".4">
+        <linearGradient id="journey-ink" gradientUnits="userSpaceOnUse" x1="25" y1="50" x2="710" y2="160">
           <stop stop-color="#62379e"/><stop offset=".56" stop-color="#754bbb"/><stop offset="1" stop-color="#994c99"/>
         </linearGradient>
       </defs>
-      <path class="journey-script" pathLength="1" d="M38 168C62 157 72 103 88 65C98 42 103 31 91 34C75 38 67 61 57 68C47 76 37 72 39 61C42 48 62 42 86 42C126 38 159 56 153 91C148 130 105 169 57 169C39 169 31 161 42 151C54 140 79 145 97 153C114 160 129 168 140 165 19-6 35-29 53-62 18-32 22-60 12-58-16 2-33 37-47 81l-12 42c18-30 40-53 54-55 18-3 5 18 0 35-7 23 4 26 17 16 14-12 28-36 30-49 2-10-5-13-8-6-4 12 18 16 32 8-9 18-16 36-12 44 5 10 23 4 35-9 11-12 19-29 24-39-9 23-15 45 0 49 12 4 25-10 34-27l10-23c-5 14-12 42-1 49 13 10 36-22 46-44l3-5c-9 26-7 51 10 46 17-6 35-30 38-45 2-8-4-9-8-4-4 7 0 14 9 11 12-3 18-8 23-11-6 22-13 43-1 50 11 6 29-13 40-32l9-17c-6 21-13 42-1 49 11 6 30-14 42-35l7-12c-7 22-10 42 2 48 13 6 28-5 40-18"/>
-      <path class="journey-dots" pathLength="1" d="M473 90l4-7m27 6 4-7m29 6 4-7"/>
-      <path class="journey-heart" pathLength="1" d="M587 112c-3-22 16-35 29-25 16 12-1 40-30 61-19-14-34-31-31-46 3-16 21-19 32 10Z"/>
+      <path class="journey-initial" pathLength="1" d="M43 165Q56 110 77 52M26 68C43 44 64 35 91 40C118 45 134 63 128 94C121 131 92 162 57 166Q39 170 26 164"/>
+      <path class="journey-script" pathLength="1" d="M140 165c 19-6 35-29 53-62 18-32 22-60 12-58-16 2-33 37-47 81l-12 42c18-30 40-53 54-55 18-3 5 18 0 35-7 23 4 26 17 16 14-12 28-36 30-49 2-10-5-13-8-6-4 12 18 16 32 8-9 18-16 36-12 44 5 10 23 4 35-9 11-12 19-29 24-39-9 23-15 45 0 49 12 4 25-10 34-27l10-23c-5 14-12 42-1 49 13 10 36-22 46-44l3-5c-9 26-7 51 10 46 17-6 35-30 38-45 2-8-4-9-8-4-4 7 0 14 9 11 12-3 18-8 23-11-6 22-13 43-1 50 11 6 29-13 40-32l9-17c-6 21-13 42-1 49 11 6 30-14 42-35l7-12c-7 22-10 42 2 48 13 6 28-5 40-18"/>
+      <path class="journey-dots" pathLength="1" d="M478 90l4-7m43 6 4-7m43 6 4-7"/>
+      <path class="journey-heart" pathLength="1" transform="translate(82 -4)" d="M587 112c-3-22 16-35 29-25 16 12-1 40-30 61-19-14-34-31-31-46 3-16 21-19 32 10Z"/>
       <path class="journey-underline" pathLength="1" d="M117 195c100-35 303-37 405-11 20 5 18 15-3 14-91-7-259-2-320 15"/>
     </svg></div>
   <div class="journey-flight" aria-hidden="true">
