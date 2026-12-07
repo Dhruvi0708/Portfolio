@@ -87,20 +87,24 @@ body{isolation:isolate}
 .sky-moon,.sky-code{position:absolute;color:#7f51ad8c;text-shadow:0 0 12px white;animation:bubble-drift 8s ease-in-out infinite alternate}
 .sky-moon{top:11%;left:45%;font:3.1rem Georgia,serif}.sky-code{right:21%;bottom:19%;font:1.2rem monospace;animation-duration:11s}
 .dream-content{width:min(1170px,100%);min-height:100svh;margin:auto;padding:max(34px,env(safe-area-inset-top)) clamp(22px,5vw,74px) max(20px,env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1.08fr;grid-template-rows:1fr auto;align-items:center;column-gap:22px}
-.dream-copy{position:relative;z-index:1;padding-block:21px}
-.dream-copy h2{font-size:clamp(2.35rem,5.35vw,4.8rem);letter-spacing:-.06em;line-height:1;margin:0 0 17px;text-wrap:balance}
-.dream-description{max-width:31ch;color:#51405f;font-size:clamp(1rem,1.7vw,1.15rem)}
-.dream-copy h2,.dream-description{animation:dream-rise .85s cubic-bezier(.19,1,.22,1) both}
+.dream-copy{position:relative;z-index:1;padding-block:22px}
+.dream-copy::before{content:'';display:block;width:54px;height:2px;border-radius:2px;background:linear-gradient(90deg,#9567ce,#edb9db);margin-bottom:18px}
+.dream-copy h2{font-size:clamp(2.7rem,5.45vw,4.9rem);letter-spacing:-.057em;line-height:1.02;margin:0 0 14px;text-wrap:balance}
+.dream-copy h2 em{color:#7042a4;font-weight:inherit;white-space:nowrap}
+.dream-lead{max-width:31ch;margin:0 0 13px;color:#593778;font:italic 500 clamp(1.22rem,2vw,1.7rem)/1.3 Georgia,serif;text-wrap:pretty}
+.dream-description{max-width:38ch;color:#51405f;font-size:clamp(1rem,1.5vw,1.13rem);line-height:1.65;text-wrap:pretty}
+.dream-copy h2,.dream-lead,.dream-description{animation:dream-rise .68s cubic-bezier(.19,1,.22,1) both}
+.dream-lead{animation-delay:.11s}.dream-description{animation-delay:.19s}
 @keyframes dream-rise{from{opacity:0;translate:0 16px}to{opacity:1;translate:0 0}}
-.dream-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px 15px;margin-top:26px}
+.dream-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:25px}
 .dream-enter,.dream-skip,.dream-charm,.dream-hit{font:inherit;cursor:pointer}
 .dream-enter{isolation:isolate;position:relative;overflow:hidden;border:1px solid #ae80e5;border-radius:100px;padding:13px 21px;background:linear-gradient(123deg,#7846bf,#5c309a 49%,#7442aa);color:#fff;font-weight:800;box-shadow:0 8px 25px #5e33955c,inset 0 1px 2px #ffffff70;transform:translate(var(--mag-x,0),var(--mag-y,0)) scale(var(--enter-scale,1));transition:transform .22s ease,box-shadow .28s}
-.dream-enter span{display:inline-block;color:#ffe4fb;animation:enter-spark 3.2s ease-in-out infinite alternate}
+.dream-enter span{display:inline-block;margin-inline-start:5px;color:#ffe4fb;animation:enter-spark 3.2s ease-in-out infinite alternate}
 @keyframes enter-spark{to{rotate:35deg;scale:1.17;text-shadow:0 0 11px white}}
 .dream-enter::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(108deg,transparent 19%,#fff7 49%,transparent 77%);transform:translateX(-105%);transition:transform .64s}
 .dream-enter:hover,.dream-enter:focus-visible{--enter-scale:1.04;box-shadow:0 10px 31px #6f40af85,inset 0 1px 2px #ffffff70}
 .dream-enter:hover::before,.dream-enter:focus-visible::before{transform:translateX(105%)}.dream-enter:active{--enter-scale:.98}
-.dream-skip{background:#fffaff4b;border:1px solid #fff8;border-radius:100px;color:#5e4680;padding:8px 13px;font-size:.9rem;text-decoration:underline;text-underline-offset:3px}.dream-skip:hover{background:#fffaffc7}
+.dream-skip{min-height:44px;padding:8px 10px;background:transparent;border:1px solid transparent;border-radius:100px;color:#5e4680;font-size:.9rem;text-decoration:underline;text-underline-offset:4px}.dream-skip:hover{background:#fffaff9c;border-color:#fff8}
 .dream-stage{position:relative;margin:auto;width:min(100%,505px);aspect-ratio:1.14;perspective:830px;isolation:isolate}
 .dream-halo{position:absolute;inset:4% 8%;border-radius:50%;background:radial-gradient(circle,#fffaf8d9 0%,#fff9 35%,#e6c9fb7d 59%,transparent 71%);box-shadow:inset 0 0 0 1px #fff9;opacity:.84;transform:translate(var(--halo-x,0),var(--halo-y,0))}
 .dream-figure{position:absolute;inset:7% 0 -1%;transform:translate(var(--fig-x,0),var(--fig-y,0)) rotateY(var(--fig-ry,0deg));transform-style:preserve-3d;animation:dream-pop 1s .31s cubic-bezier(.16,.8,.29,1.12) both}
@@ -123,7 +127,7 @@ body{isolation:isolate}
 .dream-puff{left:14%;bottom:8%;width:44px;animation-duration:9s;rotate:-8deg}
 .dream-charm:hover,.dream-charm:focus-visible,.is-happy .dream-star{box-shadow:0 0 28px #fff,inset 0 2px 4px #fff}
 @keyframes charm-drift{to{translate:5px -12px}}
-.dream-caption{grid-column:1/-1;text-align:center;color:#614c75;font-size:.85rem;align-self:end;margin-top:8px}
+.dream-caption{grid-column:1/-1;justify-self:center;align-self:end;margin-top:12px;padding-top:9px;border-top:1px solid #9878be55;text-align:center;color:#614c75;font:italic 1rem/1.4 Georgia,serif}
 .dream-portal{position:fixed;inset:0;z-index:6;width:100%;height:100%;pointer-events:none;overflow:visible}
 .dream-portal polygon{fill:none;stroke:#fff7ff;stroke-width:5;filter:drop-shadow(0 0 9px #fff) drop-shadow(0 0 25px #bf7dee)}
 .dream-particle{position:fixed;z-index:4;pointer-events:none;color:#7440bc;font-size:var(--particle-size,1.1rem);line-height:1;text-shadow:0 0 8px white;animation:dream-particle var(--particle-duration,.64s) ease-out both}
@@ -138,7 +142,7 @@ html.dream-landing main{animation:dream-land .65s ease both}
 @keyframes dream-land{from{transform:translateY(8px)}to{transform:translateY(0)}}
 [data-motion=off] .intro-screen *,[data-motion=off] .intro-screen *::before{animation:none!important;transition:none!important}
 [data-motion=off] .dream-water{display:none}
-@media(max-width:740px){.dream-content{grid-template-columns:1fr;grid-template-rows:auto auto auto;align-content:center;gap:0;text-align:center;padding-top:max(10px,env(safe-area-inset-top))}.dream-stage{grid-row:1;width:min(86vw,350px,48svh);margin-bottom:-9px}.dream-copy{grid-row:2;padding-block:5px}.dream-copy h2{margin-bottom:10px;font-size:clamp(2rem,8vw,3.25rem)}.dream-description{margin-inline:auto}.dream-actions{justify-content:center;margin-top:17px}.dream-caption{margin-top:16px}.dream-charm{width:39px;border-radius:13px}.dream-charm span{font-size:1.36rem}.dream-puff,.sky-code,.orb-west{display:none}.dream-bubble{font-size:.74rem;padding:4px 8px;top:4%;max-width:52%}.sky-moon{left:16%;top:6%;font-size:2rem}.cloud-west{width:38vw;left:-10%;top:15%}.cloud-east{width:38vw;right:-12%}.orb-east{width:38px;top:15%}}
+@media(max-width:740px){.dream-content{grid-template-columns:1fr;grid-template-rows:auto auto auto;align-content:center;gap:0;text-align:center;padding-top:max(10px,env(safe-area-inset-top))}.dream-stage{grid-row:1;width:min(86vw,350px,48svh);margin-bottom:-9px}.dream-copy{grid-row:2;padding-block:5px}.dream-copy::before{width:38px;margin:0 auto 11px}.dream-copy h2{margin-bottom:8px;font-size:clamp(2.35rem,9vw,3.75rem)}.dream-lead{margin:0 auto 9px}.dream-description{margin-inline:auto;line-height:1.5}.dream-actions{justify-content:center;margin-top:17px}.dream-caption{margin-top:16px}.dream-charm{width:39px;border-radius:13px}.dream-charm span{font-size:1.36rem}.dream-puff,.sky-code,.orb-west{display:none}.dream-bubble{font-size:.74rem;padding:4px 8px;top:4%;max-width:52%}.sky-moon{left:16%;top:6%;font-size:2rem}.cloud-west{width:38vw;left:-10%;top:15%}.cloud-east{width:38vw;right:-12%}.orb-east{width:38px;top:15%}}
 @media(max-height:540px) and (min-width:741px){.dream-content{padding-block:12px}.dream-stage{width:min(100%,390px,75svh)}.dream-copy h2{font-size:clamp(2.15rem,5vw,3.85rem)}}
 @media(prefers-reduced-motion:reduce){.intro-screen *,.intro-screen *::before{animation:none!important;transition:none!important}.dream-water{display:none}}
 
@@ -153,7 +157,7 @@ html.dream-landing main{animation:dream-land .65s ease both}
 
 
 .dream-sky{transform:translate(var(--sky-x,0),var(--sky-y,0)) scale(1.04)}
-.dream-copy:focus-within h2,.dream-copy:focus-within .dream-description{animation-play-state:running}
+
 
 
 
@@ -178,8 +182,8 @@ html.dream-landing main{animation:dream-land .65s ease both}
   </div>
   <div class="dream-content">
     <div class="dream-copy">
-      <h2 id="demo-title">Oh, hello there!</h2>
-      <p class="dream-description"><em>You&#39;ve found my little corner of the universe.</em></p>
+      <h2 id="demo-title">Oh, <em>hello there!</em></h2>
+      <p class="dream-lead">You&#39;ve found my little corner of the universe.</p>
       <p class="dream-description">A little imagination, a lot of curiosity, endless lines of code, and a heart that loves creating.</p>
       <div class="dream-actions">
         <button type="button" class="dream-enter" id="enter">Step into my world <span>✦</span></button>
