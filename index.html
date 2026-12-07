@@ -298,13 +298,13 @@ html.dream-landing main{animation:dream-land .65s ease both}
 <div class="dream-journey" role="dialog" aria-modal="true" aria-label="Journey to the portfolio" hidden>
   <div class="journey-sky" aria-hidden="true"></div>
   <div class="journey-stardust" aria-hidden="true"></div>
-  <div class="journey-signature" aria-hidden="true"><svg viewBox="0 0 650 250" role="img" aria-label="dhruviii with a heart">
+  <div class="journey-signature" aria-hidden="true"><svg viewBox="0 0 650 250" role="img" aria-label="Dhruviii with a heart">
       <defs>
         <linearGradient id="journey-ink" x2="1" y2=".4">
           <stop stop-color="#62379e"/><stop offset=".56" stop-color="#754bbb"/><stop offset="1" stop-color="#994c99"/>
         </linearGradient>
       </defs>
-      <path class="journey-script" pathLength="1" d="M27 166c28 1 54-13 74-34 12-13 11-24-2-22-16 3-35 24-32 42 3 16 26 15 44-8 21-27 38-75 48-98 6-12 16-17 16-6-1 19-30 59-43 86-17 35-10 45 8 39 19-6 35-29 53-62 18-32 22-60 12-58-16 2-33 37-47 81l-12 42c18-30 40-53 54-55 18-3 5 18 0 35-7 23 4 26 17 16 14-12 28-36 30-49 2-10-5-13-8-6-4 12 18 16 32 8-9 18-16 36-12 44 5 10 23 4 35-9 11-12 19-29 24-39-9 23-15 45 0 49 12 4 25-10 34-27l10-23c-5 14-12 42-1 49 13 10 36-22 46-44l3-5c-9 26-7 51 10 46 17-6 35-30 38-45 2-8-4-9-8-4-4 7 0 14 9 11 12-3 18-8 23-11-6 22-13 43-1 50 11 6 29-13 40-32l9-17c-6 21-13 42-1 49 11 6 30-14 42-35l7-12c-7 22-10 42 2 48 13 6 28-5 40-18"/>
+      <path class="journey-script" pathLength="1" d="M38 168C62 157 72 103 88 65C98 42 103 31 91 34C75 38 67 61 57 68C47 76 37 72 39 61C42 48 62 42 86 42C126 38 159 56 153 91C148 130 105 169 57 169C39 169 31 161 42 151C54 140 79 145 97 153C114 160 129 168 140 165 19-6 35-29 53-62 18-32 22-60 12-58-16 2-33 37-47 81l-12 42c18-30 40-53 54-55 18-3 5 18 0 35-7 23 4 26 17 16 14-12 28-36 30-49 2-10-5-13-8-6-4 12 18 16 32 8-9 18-16 36-12 44 5 10 23 4 35-9 11-12 19-29 24-39-9 23-15 45 0 49 12 4 25-10 34-27l10-23c-5 14-12 42-1 49 13 10 36-22 46-44l3-5c-9 26-7 51 10 46 17-6 35-30 38-45 2-8-4-9-8-4-4 7 0 14 9 11 12-3 18-8 23-11-6 22-13 43-1 50 11 6 29-13 40-32l9-17c-6 21-13 42-1 49 11 6 30-14 42-35l7-12c-7 22-10 42 2 48 13 6 28-5 40-18"/>
       <path class="journey-dots" pathLength="1" d="M473 90l4-7m27 6 4-7m29 6 4-7"/>
       <path class="journey-heart" pathLength="1" d="M587 112c-3-22 16-35 29-25 16 12-1 40-30 61-19-14-34-31-31-46 3-16 21-19 32 10Z"/>
       <path class="journey-underline" pathLength="1" d="M117 195c100-35 303-37 405-11 20 5 18 15-3 14-91-7-259-2-320 15"/>
@@ -636,13 +636,13 @@ const dream = (() => {
   const kittyGreeting = journey.querySelector('.journey-greeting');
   // Signature finishes at 2.57 seconds, followed by a one-second hold.
   const flightAt = 3570;
-  const kittyAt = flightAt + 3500;
+  const kittyAt = flightAt + 2000;
   const arrivalAt = kittyAt + 1900;
   const journeyEnd = arrivalAt + 780;
   // Start the camera behind the signature so it is already moving as the clouds appear.
   const cameraStart = flightAt - 380;
   journey.style.setProperty('--camera-delay', cameraStart + 'ms');
-  journey.style.setProperty('--camera-duration', (journeyEnd - cameraStart) + 'ms');
+  journey.style.setProperty('--camera-duration', (kittyAt + 340 - cameraStart) + 'ms');
   const charms = Array.from(screen.querySelectorAll('.dream-charm'));
   const cat = screen.querySelector('.cat-hit');
   const page = document.querySelectorAll('header, main, footer');
