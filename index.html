@@ -144,35 +144,20 @@ body{isolation:isolate}
 .journey-underline{stroke:#a277c6;stroke-width:2.9;animation-duration:.53s;animation-delay:2.04s}
 @keyframes journey-write{to{stroke-dashoffset:0}}
 .dream-journey:not([data-phase=signature]) .journey-signature{opacity:0;transform:translateY(-5svh) scale(1.17)}
-.journey-flight{opacity:0;overflow:hidden;transition:opacity .95s ease;isolation:isolate}
+.journey-flight{opacity:0;overflow:hidden;transition:opacity .64s ease;isolation:isolate}
 .dream-journey:not([data-phase=signature]) .journey-flight{opacity:1}
-.journey-flight-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 48%;transform:scale(1.02)}
-.dream-journey:not([data-phase=signature]) .journey-flight-photo{animation:journey-camera 5.5s cubic-bezier(.36,.04,.34,1) both}
+.journey-flight-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 48%;transform:scale(1.02);transform-origin:50% 44%;filter:saturate(.70) contrast(.96)}
+.dream-journey:not([data-phase=signature]) .journey-flight-photo{animation:journey-camera 3.5s cubic-bezier(.37,.02,.35,1) both}
 @keyframes journey-camera{
   0%{transform:scale(1.02) translate(0,0)}
-  53%{transform:scale(1.24) translate(-1.2%,1%)}
-  100%{transform:scale(1.56) translate(1.2%,2.5%)}
+  38%{transform:scale(1.22) translate(-1.5%,.35%)}
+  72%{transform:scale(1.46) translate(-.4%,1.6%)}
+  100%{transform:scale(1.63) translate(.8%,2.6%)}
 }
-.journey-airlight{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 44%,transparent 34%,#a98bc433 100%),linear-gradient(155deg,#d7c4fb29,transparent 60%,#fbd9dd21);z-index:1}
-.journey-mist{position:absolute;inset:0;z-index:3;opacity:0;background:radial-gradient(ellipse at 51% 48%,#fff8f8f0 0%,#fff0fd55 50%,transparent 80%)}
-.dream-journey:not([data-phase=signature]) .journey-mist{animation:journey-sunlight 5.5s ease-in-out both}
-@keyframes journey-sunlight{0%,47%,68%{opacity:0}58%{opacity:.68}86%{opacity:.12}100%{opacity:.56}}
-.flight-bank{position:absolute;z-index:2;width:var(--cloud-width);height:auto;left:var(--cloud-left);top:var(--cloud-top);opacity:0;transform-origin:center;filter:drop-shadow(0 12px 27px #7b6c9b45)}
-.dream-journey:not([data-phase=signature]) .flight-bank{animation:cloud-flyby var(--pass-time,2.9s) var(--delay,0s) both}
-.bank-a{--cloud-width:max(68vw,75vh);--cloud-left:-25%;--cloud-top:47%;--from-x:26vw;--from-y:-8vh;--to-x:-62vw;--to-y:20vh;--pass-time:3.1s}
-.bank-b{--cloud-width:max(61vw,64vh);--cloud-left:59%;--cloud-top:19%;--from-x:-23vw;--from-y:12vh;--to-x:46vw;--to-y:-29vh;--pass-time:3.3s;--delay:.32s;scale:-1 1}
-.bank-c{--cloud-width:max(71vw,82vh);--cloud-left:36%;--cloud-top:53%;--from-x:-8vw;--from-y:-15vh;--to-x:29vw;--to-y:61vh;--pass-time:3.05s;--delay:1.75s}
-.bank-d{--cloud-width:max(65vw,70vh);--cloud-left:-28%;--cloud-top:8%;--from-x:18vw;--from-y:12vh;--to-x:-41vw;--to-y:-39vh;--pass-time:3s;--delay:2.15s;scale:-1 1}
-@keyframes cloud-flyby{
-  0%{opacity:0;transform:translate(var(--from-x),var(--from-y)) scale(.43)}
-  25%{opacity:.81}
-  64%{opacity:1}
-  94%,100%{opacity:0;transform:translate(var(--to-x),var(--to-y)) scale(1.74)}
-}
+.journey-airlight{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 44%,#f3e9fa12 22%,#c8b0e75c 100%);z-index:1}
 .journey-kitty{z-index:5;display:grid;place-items:center;opacity:0;transform:translateY(22px) scale(.92);transition:opacity .58s ease,transform .75s cubic-bezier(.19,1,.22,1)}
-.journey-kitty::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 51%,#fff8eff0 0%,#fbeaff92 32%,#f0d9fc65 55%,#ba9bdf33 100%)}
-.journey-kitty-scene{position:relative;width:min(84vw,550px);height:clamp(215px,40vh,370px);display:grid;place-items:end center;padding-bottom:15px}
-.journey-seat{position:absolute;width:100%;left:0;bottom:-13%;filter:drop-shadow(0 14px 23px #8053a84a)}
+.journey-kitty::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 59%,#fff5fb55,transparent 55%,#ad8bd232)}
+.journey-kitty-scene{position:relative;width:min(84vw,550px);height:clamp(215px,40vh,370px);translate:0 9svh}
 .journey-cat{width:min(40vw,220px);height:auto;position:absolute;bottom:22%;left:50%;translate:-50% 0;filter:drop-shadow(0 8px 6px #6e4a963d)}
 .journey-cat-tail{transform-origin:129px 135px}
 .journey-greeting{position:absolute;left:63%;bottom:70%;padding:.38rem 1.05rem;border-radius:18px 18px 18px 4px;border:1px solid #fffdfb;background:#fffaff;color:#693689;box-shadow:0 9px 28px #8053aa3b;font:italic 700 clamp(1.13rem,2.9vw,1.85rem)/1.25 Georgia,serif;white-space:nowrap;opacity:0;transform:translateY(6px) scale(.9)}
@@ -189,10 +174,8 @@ body{isolation:isolate}
 @media(max-width:650px){
   .journey-signature svg{width:95vw}
   .journey-flight-photo{object-position:50% 50%}
-  .bank-a,.bank-d{--cloud-left:-45%}.bank-b{--cloud-left:37%}.bank-c{--cloud-left:25%}
   .journey-greeting{left:65%;bottom:65%}
   .journey-cat{bottom:24%}
-  .journey-seat{bottom:0}
 }
 @media(prefers-reduced-motion:reduce){.dream-journey{display:none}}
 .dream-particle{position:fixed;z-index:4;pointer-events:none;color:#7440bc;font-size:var(--particle-size,1.1rem);line-height:1;text-shadow:0 0 8px white;animation:dream-particle var(--particle-duration,.64s) ease-out both}
@@ -332,15 +315,9 @@ html.dream-landing main{animation:dream-land .65s ease both}
   <div class="journey-flight" aria-hidden="true">
     <img class="journey-flight-photo" src="./cloud-corridor.webp" alt="" decoding="async">
     <div class="journey-airlight"></div>
-    <img class="flight-bank bank-a" src="./cloud-bank.webp" alt="" decoding="async">
-    <img class="flight-bank bank-b" src="./cloud-bank.webp" alt="" decoding="async">
-    <img class="flight-bank bank-c" src="./cloud-bank.webp" alt="" decoding="async">
-    <img class="flight-bank bank-d" src="./cloud-bank.webp" alt="" decoding="async">
-    <div class="journey-mist"></div>
   </div>
   <div class="journey-kitty">
     <div class="journey-kitty-scene">
-      <img class="journey-seat" src="./cloud-bank.webp" alt="">
       <svg class="journey-cat" viewBox="0 0 184 181" aria-hidden="true">
         <ellipse cx="92" cy="166" rx="61" ry="10" fill="#9575bc" opacity=".23"/>
         <g stroke="#62446a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
@@ -660,9 +637,9 @@ const dream = (() => {
   const journey = document.querySelector('.dream-journey');
   const journeySkip = journey.querySelector('.journey-skip');
   const kittyGreeting = journey.querySelector('.journey-greeting');
-  // Signature finishes at 2.57 seconds. The next phase starts after a two-second hold.
-  const flightAt = 4570;
-  const kittyAt = flightAt + 5500;
+  // Signature finishes at 2.57 seconds, followed by a one-second hold.
+  const flightAt = 3570;
+  const kittyAt = flightAt + 3500;
   const arrivalAt = kittyAt + 1900;
   const journeyEnd = arrivalAt + 780;
   const charms = Array.from(screen.querySelectorAll('.dream-charm'));
