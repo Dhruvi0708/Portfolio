@@ -135,7 +135,7 @@ body{isolation:isolate}
 .journey-sky{background:radial-gradient(ellipse at 50% 45%,#fffaf4 0%,#fdf0fc 32%,transparent 70%),linear-gradient(127deg,#d9ecff,#e8d7fc 45%,#f7d5ea 77%,#fff4e6)}
 .journey-stardust{background:radial-gradient(circle,#fff8 0 2px,transparent 3px) 12px 22px / 109px 122px,radial-gradient(circle,#fff 0 1.7px,transparent 3px) 32px 56px / 81px 91px;animation:journey-stardust 5s ease-in-out infinite alternate}
 @keyframes journey-stardust{from{opacity:.42;transform:scale(.99)}to{opacity:.78;transform:scale(1.045)}}
-.journey-signature{position:absolute;inset:0;display:grid;place-items:center;transition:opacity .8s ease,transform .95s cubic-bezier(.2,.6,.3,1);pointer-events:none}
+.journey-signature{position:absolute;inset:0;z-index:2;display:grid;place-items:center;transition:opacity .75s cubic-bezier(.28,.06,.43,1),transform .9s cubic-bezier(.24,.22,.46,1);pointer-events:none}
 .journey-signature svg{width:min(91vw,940px);max-height:70svh;overflow:visible;fill:none;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 5px 13px #7c48a643) drop-shadow(0 0 10px #fff)}
 .journey-script,.journey-dots,.journey-heart,.journey-underline{stroke-dasharray:1;stroke-dashoffset:1;animation:journey-write 2.25s cubic-bezier(.35,.08,.37,1) .12s forwards}
 .journey-script{stroke:url(#journey-ink);stroke-width:5.4}
@@ -143,16 +143,13 @@ body{isolation:isolate}
 .journey-heart{stroke:#b95394;stroke-width:4.8;animation-duration:.53s;animation-delay:2.04s}
 .journey-underline{stroke:#a277c6;stroke-width:2.9;animation-duration:.53s;animation-delay:2.04s}
 @keyframes journey-write{to{stroke-dashoffset:0}}
-.dream-journey:not([data-phase=signature]) .journey-signature{opacity:0;transform:translateY(-5svh) scale(1.17)}
-.journey-flight{opacity:0;overflow:hidden;transition:opacity .64s ease;isolation:isolate}
+.dream-journey:not([data-phase=signature]) .journey-signature{opacity:0;transform:translate3d(0,-2.8svh,0) scale(1.075)}
+.journey-flight{z-index:1;opacity:0;overflow:hidden;transition:opacity .78s cubic-bezier(.25,.19,.42,1);isolation:isolate}
 .dream-journey:not([data-phase=signature]) .journey-flight{opacity:1}
-.journey-flight-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 48%;transform:scale(1.02);transform-origin:50% 44%;filter:saturate(.70) contrast(.96)}
-.dream-journey:not([data-phase=signature]) .journey-flight-photo{animation:journey-camera 3.5s cubic-bezier(.37,.02,.35,1) both}
+.journey-flight-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 48%;transform-origin:50% 44%;filter:saturate(.70) contrast(.96);will-change:transform;animation:journey-camera var(--camera-duration) cubic-bezier(.26,.27,.57,1) var(--camera-delay) both}
 @keyframes journey-camera{
-  0%{transform:scale(1.02) translate(0,0)}
-  38%{transform:scale(1.22) translate(-1.5%,.35%)}
-  72%{transform:scale(1.46) translate(-.4%,1.6%)}
-  100%{transform:scale(1.63) translate(.8%,2.6%)}
+  from{transform:translate3d(0,0,0) scale(1.035)}
+  to{transform:translate3d(-1.8%,2.4%,0) scale(1.82)}
 }
 .journey-airlight{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 44%,#f3e9fa12 22%,#c8b0e75c 100%);z-index:1}
 .journey-kitty{z-index:5;display:grid;place-items:center;opacity:0;transform:translateY(22px) scale(.92);transition:opacity .58s ease,transform .75s cubic-bezier(.19,1,.22,1)}
@@ -642,6 +639,10 @@ const dream = (() => {
   const kittyAt = flightAt + 3500;
   const arrivalAt = kittyAt + 1900;
   const journeyEnd = arrivalAt + 780;
+  // Start the camera behind the signature so it is already moving as the clouds appear.
+  const cameraStart = flightAt - 380;
+  journey.style.setProperty('--camera-delay', cameraStart + 'ms');
+  journey.style.setProperty('--camera-duration', (journeyEnd - cameraStart) + 'ms');
   const charms = Array.from(screen.querySelectorAll('.dream-charm'));
   const cat = screen.querySelector('.cat-hit');
   const page = document.querySelectorAll('header, main, footer');
