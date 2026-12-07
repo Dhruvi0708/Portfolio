@@ -88,12 +88,9 @@ body{isolation:isolate}
 .sky-moon{top:11%;left:45%;font:3.1rem Georgia,serif}.sky-code{right:21%;bottom:19%;font:1.2rem monospace;animation-duration:11s}
 .dream-content{width:min(1170px,100%);min-height:100svh;margin:auto;padding:max(34px,env(safe-area-inset-top)) clamp(22px,5vw,74px) max(20px,env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1.08fr;grid-template-rows:1fr auto;align-items:center;column-gap:22px}
 .dream-copy{position:relative;z-index:1;padding-block:21px}
-.dream-label{font-size:.79rem;letter-spacing:.16em;font-weight:800;color:#643ca0;margin-bottom:18px}
-.dream-copy h2{font-size:clamp(3.05rem,7vw,6.3rem);letter-spacing:-.06em;line-height:1;margin:0 0 17px;text-wrap:balance}
-.dream-subtitle{font:italic 600 clamp(1.32rem,3vw,2.3rem)/1.14 Georgia,serif;color:#6435a3;margin:0 0 12px}
+.dream-copy h2{font-size:clamp(2.35rem,5.35vw,4.8rem);letter-spacing:-.06em;line-height:1;margin:0 0 17px;text-wrap:balance}
 .dream-description{max-width:31ch;color:#51405f;font-size:clamp(1rem,1.7vw,1.15rem)}
-.dream-label,.dream-copy h2,.dream-subtitle,.dream-description{animation:dream-rise .85s cubic-bezier(.19,1,.22,1) both}
-.dream-label{animation-delay:.58s}.dream-copy h2{animation-delay:1s}.dream-subtitle{animation-delay:1.16s}.dream-description{animation-delay:1.34s}
+.dream-copy h2,.dream-description{animation:dream-rise .85s cubic-bezier(.19,1,.22,1) both}
 @keyframes dream-rise{from{opacity:0;translate:0 16px}to{opacity:1;translate:0 0}}
 .dream-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px 15px;margin-top:26px}
 .dream-enter,.dream-skip,.dream-charm,.dream-hit{font:inherit;cursor:pointer}
@@ -141,8 +138,8 @@ html.dream-landing main{animation:dream-land .65s ease both}
 @keyframes dream-land{from{transform:translateY(8px)}to{transform:translateY(0)}}
 [data-motion=off] .intro-screen *,[data-motion=off] .intro-screen *::before{animation:none!important;transition:none!important}
 [data-motion=off] .dream-water{display:none}
-@media(max-width:740px){.dream-content{grid-template-columns:1fr;grid-template-rows:auto auto auto;align-content:center;gap:0;text-align:center;padding-top:max(10px,env(safe-area-inset-top))}.dream-stage{grid-row:1;width:min(86vw,350px,48svh);margin-bottom:-9px}.dream-copy{grid-row:2;padding-block:5px}.dream-label{margin-bottom:10px;font-size:.72rem}.dream-copy h2{margin-bottom:10px}.dream-subtitle{margin-bottom:8px}.dream-description{margin-inline:auto}.dream-actions{justify-content:center;margin-top:17px}.dream-caption{margin-top:16px}.dream-charm{width:39px;border-radius:13px}.dream-charm span{font-size:1.36rem}.dream-puff,.sky-code,.orb-west{display:none}.dream-bubble{font-size:.74rem;padding:4px 8px;top:4%;max-width:52%}.sky-moon{left:16%;top:6%;font-size:2rem}.cloud-west{width:38vw;left:-10%;top:15%}.cloud-east{width:38vw;right:-12%}.orb-east{width:38px;top:15%}}
-@media(max-height:540px) and (min-width:741px){.dream-content{padding-block:12px}.dream-stage{width:min(100%,390px,75svh)}.dream-copy h2{font-size:clamp(2.65rem,6vw,4.3rem)}}
+@media(max-width:740px){.dream-content{grid-template-columns:1fr;grid-template-rows:auto auto auto;align-content:center;gap:0;text-align:center;padding-top:max(10px,env(safe-area-inset-top))}.dream-stage{grid-row:1;width:min(86vw,350px,48svh);margin-bottom:-9px}.dream-copy{grid-row:2;padding-block:5px}.dream-copy h2{margin-bottom:10px;font-size:clamp(2rem,8vw,3.25rem)}.dream-description{margin-inline:auto}.dream-actions{justify-content:center;margin-top:17px}.dream-caption{margin-top:16px}.dream-charm{width:39px;border-radius:13px}.dream-charm span{font-size:1.36rem}.dream-puff,.sky-code,.orb-west{display:none}.dream-bubble{font-size:.74rem;padding:4px 8px;top:4%;max-width:52%}.sky-moon{left:16%;top:6%;font-size:2rem}.cloud-west{width:38vw;left:-10%;top:15%}.cloud-east{width:38vw;right:-12%}.orb-east{width:38px;top:15%}}
+@media(max-height:540px) and (min-width:741px){.dream-content{padding-block:12px}.dream-stage{width:min(100%,390px,75svh)}.dream-copy h2{font-size:clamp(2.15rem,5vw,3.85rem)}}
 @media(prefers-reduced-motion:reduce){.intro-screen *,.intro-screen *::before{animation:none!important;transition:none!important}.dream-water{display:none}}
 
 
@@ -156,7 +153,7 @@ html.dream-landing main{animation:dream-land .65s ease both}
 
 
 .dream-sky{transform:translate(var(--sky-x,0),var(--sky-y,0)) scale(1.04)}
-.dream-copy:focus-within .dream-label,.dream-copy:focus-within h2,.dream-copy:focus-within .dream-subtitle,.dream-copy:focus-within .dream-description{animation-play-state:running}
+.dream-copy:focus-within h2,.dream-copy:focus-within .dream-description{animation-play-state:running}
 
 
 
@@ -181,12 +178,10 @@ html.dream-landing main{animation:dream-land .65s ease both}
   </div>
   <div class="dream-content">
     <div class="dream-copy">
-      <p class="dream-label">✧ A LITTLE CORNER OF THE INTERNET ✧</p>
-      <h2 id="demo-title">Oh, hello there! ♡</h2>
-      <p class="dream-subtitle">Welcome to my little world.</p>
-      <p class="dream-description">A place where curiosity meets creativity, and little ideas turn into big things.</p>
+      <h2 id="demo-title"><em>You&#39;ve found my little corner of the universe.</em></h2>
+      <p class="dream-description">A little imagination, a lot of curiosity, endless lines of code, and a heart that loves creating.</p>
       <div class="dream-actions">
-        <button type="button" class="dream-enter" id="enter">Step Inside My World <span>✦</span></button>
+        <button type="button" class="dream-enter" id="enter">Step into my world <span>✦</span></button>
         <button type="button" class="dream-skip" id="skip-intro">Skip intro</button>
       </div>
     </div>
@@ -247,7 +242,7 @@ html.dream-landing main{animation:dream-land .65s ease both}
       <button class="dream-charm dream-star" type="button" data-magic="star" aria-label="Make the star sparkle"><span aria-hidden="true">✦</span></button>
       <button class="dream-charm dream-puff" type="button" data-magic="cloud" aria-label="Make a cloud puff"><span aria-hidden="true">☁</span></button>
     </div>
-    <p class="dream-caption">Made with code, creativity &amp; a little bit of magic ♡</p>
+    <p class="dream-caption">Built with love, curiosity &amp; a little magic.</p>
   </div>
 </section>
 <svg class="dream-portal" aria-hidden="true" hidden><polygon vector-effect="non-scaling-stroke"/></svg>
