@@ -663,7 +663,6 @@ const dream = (() => {
   const cat = screen.querySelector('.cat-hit');
   const page = document.querySelectorAll('header, main, footer');
   const replay = document.querySelector('.replay');
-  const storageKey = 'dhruvi-portfolio-world-visited';
   const liquid = createDreamWater(screen.querySelector('.dream-water'));
   const messages = ['Oh! A visitor!', 'Come on in ♡', "Let’s create something magical!"];
   let open = false;
@@ -690,14 +689,6 @@ const dream = (() => {
   let driftX = 0;
   let driftY = 0;
   let pointerActive = false;
-
-  function markVisited() {
-    try { sessionStorage.setItem(storageKey, '1'); } catch { /* File URL storage can be disabled. */ }
-  }
-
-  function visited() {
-    try { return sessionStorage.getItem(storageKey) === '1'; } catch { return false; }
-  }
 
   function say(message, duration = 2450) {
     bubble.textContent = message;
@@ -880,7 +871,6 @@ const dream = (() => {
     if (!open) return;
     open = false;
     entering = false;
-    markVisited();
     handlers.abort();
     cancelAnimationFrame(animation);
     animation = 0;
@@ -1025,12 +1015,12 @@ const dream = (() => {
   entrance.addEventListener('click', begin);
   skip.addEventListener('click', () => finish(entering));
   replay.addEventListener('click', show);
-  return {show, visited, changeMotion, isOpen: () => open};
+  return {show, changeMotion, isOpen: () => open};
 })();
 
 
 
 setMotion(motion);
-if ((!location.hash || location.hash === '#top') && !dream.visited()) dream.show();
+if (!location.hash || location.hash === '#top') dream.show();
 
 </script></body></html>
