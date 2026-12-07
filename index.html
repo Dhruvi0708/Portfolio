@@ -72,7 +72,7 @@ body{isolation:isolate}
 .featured{margin-top:28px;padding:clamp(18px,4vw,33px);border:1px solid var(--line);border-radius:26px;background:linear-gradient(120deg,#f4e9ff,#fff9ff 66%,#e6edff);box-shadow:0 10px 24px #66419616}.featured h3{font:600 2.15rem Georgia,serif;margin:.3em 0}.featured p{max-width:70ch;color:var(--soft)}
 @media(max-width:390px){.links{gap:14px}.links a{font-size:.85rem}}
 
-.intro-screen[hidden],.dream-portal[hidden]{display:none}
+.intro-screen[hidden]{display:none}
 .intro-screen{position:fixed;inset:0;z-index:5;isolation:isolate;overflow:auto;overscroll-behavior:contain;color:#29213e;background:radial-gradient(ellipse at 80% 15%,#dceffc,transparent 59%),radial-gradient(ellipse at 32% 80%,#f8d8ec,transparent 66%),#eee3fa}
 .dream-water,.dream-sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 .dream-water{z-index:-2}.dream-sky{overflow:hidden;z-index:-1}
@@ -128,8 +128,47 @@ body{isolation:isolate}
 .dream-charm:hover,.dream-charm:focus-visible,.is-happy .dream-star{box-shadow:0 0 28px #fff,inset 0 2px 4px #fff}
 @keyframes charm-drift{to{translate:5px -12px}}
 .dream-caption{grid-column:1/-1;justify-self:center;align-self:end;margin-top:12px;padding-top:9px;border-top:1px solid #9878be55;text-align:center;color:#614c75;font:italic 1rem/1.4 Georgia,serif}
-.dream-portal{position:fixed;inset:0;z-index:6;width:100%;height:100%;pointer-events:none;overflow:visible}
-.dream-portal polygon{fill:none;stroke:#fff7ff;stroke-width:5;filter:drop-shadow(0 0 9px #fff) drop-shadow(0 0 25px #bf7dee)}
+.dream-journey[hidden]{display:none}
+.dream-journey{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:6;isolation:isolate;animation:journey-exit 2.75s linear both}
+.journey-assets{position:absolute}
+.journey-sky,.journey-stardust,.journey-clouds{position:absolute;inset:0}
+.journey-sky{background:radial-gradient(ellipse at 50% 45%,#fff8f2 0%,#fcf0fb 34%,transparent 69%),linear-gradient(128deg,#d9ecff,#e8d7fc 45%,#f7d5ea 77%,#fff4e6);animation:journey-sky 2.75s linear both}
+.journey-stardust{background:radial-gradient(circle,#fff8 0 2px,transparent 3px) 12px 22px / 109px 122px,radial-gradient(circle,#fff 0 1.7px,transparent 3px) 32px 56px / 81px 91px;animation:journey-stardust 2.75s cubic-bezier(.3,.1,.3,1) both}
+.journey-signature{position:absolute;inset:0;display:grid;place-items:center;animation:journey-name 2.75s cubic-bezier(.28,.08,.16,1) both}
+.journey-signature svg{width:min(90vw,860px);max-height:68vh;overflow:visible;fill:none;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 5px 13px #7c48a643) drop-shadow(0 0 10px #fff)}
+.journey-script,.journey-dots,.journey-heart,.journey-underline{stroke-dasharray:1;stroke-dashoffset:1;animation:journey-write .78s cubic-bezier(.32,.02,.21,1) .10s forwards}
+.journey-script{stroke:url(#journey-ink);stroke-width:5.4}
+.journey-dots{stroke:#7e51b5;stroke-width:4.7;animation-duration:.23s;animation-delay:.66s}
+.journey-heart{stroke:#b95394;stroke-width:4.8;animation-duration:.37s;animation-delay:.73s}
+.journey-underline{stroke:#a277c6;stroke-width:2.9;animation-duration:.39s;animation-delay:.74s}
+@keyframes journey-write{to{stroke-dashoffset:0}}
+@keyframes journey-name{
+  0%{opacity:0;transform:translateY(9px) scale(.94)}
+  12%{opacity:1;transform:translateY(0) scale(1)}
+  44%{opacity:1;transform:translateY(0) scale(1)}
+  63%,100%{opacity:0;transform:translateY(-5vh) scale(1.19)}
+}
+@keyframes journey-sky{0%{opacity:0}10%,62%{opacity:1}91%,100%{opacity:0}}
+@keyframes journey-stardust{
+  0%{opacity:0;transform:scale(.9)}
+  25%,45%{opacity:.76}
+  78%,100%{opacity:0;transform:scale(2.05)}
+}
+.journey-puff{display:block;position:absolute;width:var(--cloud-width);height:calc(var(--cloud-width) / 2);left:var(--cloud-left);top:var(--cloud-top);overflow:visible;transform-origin:50% 50%;filter:drop-shadow(0 15px 26px #8654a52a);animation:journey-flight 2.75s both}
+.puff-distant-left{--cloud-width:max(36vw,36vh);--cloud-left:12%;--cloud-top:38%;--start-x:8vw;--start-y:1vh;--pass-x:-11vw;--pass-y:-9vh;--end-x:-64vw;--end-y:-39vh}
+.puff-distant-right{--cloud-width:max(36vw,35vh);--cloud-left:56%;--cloud-top:34%;--start-x:-8vw;--start-y:3vh;--pass-x:6vw;--pass-y:-12vh;--end-x:61vw;--end-y:-43vh;opacity:.72}
+.puff-near-left{--cloud-width:max(55vw,55vh);--cloud-left:-4%;--cloud-top:42%;--start-x:4vw;--start-y:8vh;--pass-x:-1vw;--pass-y:-2vh;--end-x:-74vw;--end-y:15vh}
+.puff-near-right{--cloud-width:max(58vw,54vh);--cloud-left:51%;--cloud-top:49%;--start-x:-5vw;--start-y:6vh;--pass-x:-1vw;--pass-y:-10vh;--end-x:76vw;--end-y:12vh}
+.puff-bank{--cloud-width:max(78vw,66vh);--cloud-left:calc(50% - var(--cloud-width) / 2);--cloud-top:51%;--start-x:0px;--start-y:18vh;--pass-x:0px;--pass-y:-5vh;--end-x:0px;--end-y:83vh}
+@keyframes journey-flight{
+  0%,40%{opacity:0;transform:translate(var(--start-x),var(--start-y)) scale(.6)}
+  60%{opacity:.98;transform:translate(var(--pass-x),var(--pass-y)) scale(1.03);animation-timing-function:cubic-bezier(.22,.64,.35,1)}
+  94%,100%{opacity:0;transform:translate(var(--end-x),var(--end-y)) scale(2.12)}
+}
+@keyframes journey-exit{0%,82%{opacity:1}100%{opacity:0}}
+.intro-screen.journey-arrival{opacity:0}
+@media(max-width:650px){.journey-signature svg{width:95vw}.puff-near-left{--cloud-left:-24%;--end-x:-105vw}.puff-near-right{--cloud-left:44%;--end-x:100vw}}
+@media(prefers-reduced-motion:reduce){.dream-journey{display:none}}
 .dream-particle{position:fixed;z-index:4;pointer-events:none;color:#7440bc;font-size:var(--particle-size,1.1rem);line-height:1;text-shadow:0 0 8px white;animation:dream-particle var(--particle-duration,.64s) ease-out both}
 .dream-particle:nth-of-type(3n){color:#b4508b}
 @keyframes dream-particle{from{opacity:.9;transform:translate(-50%,-50%) scale(.6)}to{opacity:0;transform:translate(var(--spark-x,0),var(--spark-y,-22px)) scale(1.24)}}
@@ -250,7 +289,41 @@ html.dream-landing main{animation:dream-land .65s ease both}
     <p class="dream-caption">Built with love, curiosity &amp; a little magic.</p>
   </div>
 </section>
-<svg class="dream-portal" aria-hidden="true" hidden><polygon vector-effect="non-scaling-stroke"/></svg>
+<div class="dream-journey" aria-hidden="true" hidden>
+  <svg class="journey-assets" width="0" height="0">
+    <defs>
+      <linearGradient id="journey-cloud-fill" x2=".16" y2="1">
+        <stop stop-color="#fffdfa"/><stop offset=".5" stop-color="#f9efff"/><stop offset="1" stop-color="#cdb6ef"/>
+      </linearGradient>
+      <symbol id="journey-cloud" viewBox="0 0 480 240">
+        <path d="M82 204c-55 0-82-27-82-61 0-37 37-55 65-55 5-39 39-65 77-65 24 0 45 10 61 26 19-24 43-37 75-37 44 0 79 28 91 62 11-4 23-5 32-4 46 4 79 30 79 68 0 40-35 66-86 66Z" fill="url(#journey-cloud-fill)"/>
+        <path d="M65 141c23 25 62 31 94 22m152-3c28 14 64 9 80-7" fill="none" stroke="#fff" stroke-opacity=".62" stroke-width="2.5" stroke-linecap="round"/>
+      </symbol>
+    </defs>
+  </svg>
+  <div class="journey-sky"></div>
+  <div class="journey-stardust"></div>
+  <div class="journey-signature">
+    <svg viewBox="0 0 650 250" role="img" aria-label="dhruviii with a heart">
+      <defs>
+        <linearGradient id="journey-ink" x2="1" y2=".4">
+          <stop stop-color="#62379e"/><stop offset=".56" stop-color="#754bbb"/><stop offset="1" stop-color="#994c99"/>
+        </linearGradient>
+      </defs>
+      <path class="journey-script" pathLength="1" d="M27 166c28 1 54-13 74-34 12-13 11-24-2-22-16 3-35 24-32 42 3 16 26 15 44-8 21-27 38-75 48-98 6-12 16-17 16-6-1 19-30 59-43 86-17 35-10 45 8 39 19-6 35-29 53-62 18-32 22-60 12-58-16 2-33 37-47 81l-12 42c18-30 40-53 54-55 18-3 5 18 0 35-7 23 4 26 17 16 14-12 28-36 30-49 2-10-5-13-8-6-4 12 18 16 32 8-9 18-16 36-12 44 5 10 23 4 35-9 11-12 19-29 24-39-9 23-15 45 0 49 12 4 25-10 34-27l10-23c-5 14-12 42-1 49 13 10 36-22 46-44l3-5c-9 26-7 51 10 46 17-6 35-30 38-45 2-8-4-9-8-4-4 7 0 14 9 11 12-3 18-8 23-11-6 22-13 43-1 50 11 6 29-13 40-32l9-17c-6 21-13 42-1 49 11 6 30-14 42-35l7-12c-7 22-10 42 2 48 13 6 28-5 40-18"/>
+      <path class="journey-dots" pathLength="1" d="M473 90l4-7m27 6 4-7m29 6 4-7"/>
+      <path class="journey-heart" pathLength="1" d="M587 112c-3-22 16-35 29-25 16 12-1 40-30 61-19-14-34-31-31-46 3-16 21-19 32 10Z"/>
+      <path class="journey-underline" pathLength="1" d="M117 195c100-35 303-37 405-11 20 5 18 15-3 14-91-7-259-2-320 15"/>
+    </svg>
+  </div>
+  <div class="journey-clouds">
+    <svg class="journey-puff puff-distant-left"><use href="#journey-cloud"/></svg>
+    <svg class="journey-puff puff-distant-right"><use href="#journey-cloud"/></svg>
+    <svg class="journey-puff puff-near-left"><use href="#journey-cloud"/></svg>
+    <svg class="journey-puff puff-near-right"><use href="#journey-cloud"/></svg>
+    <svg class="journey-puff puff-bank"><use href="#journey-cloud"/></svg>
+  </div>
+</div>
 
 <header id="top"><nav class="wrap" aria-label="Main navigation">
 <a class="brand" href="#top"><span aria-hidden="true">♡</span> Dhruvi Patel</a>
@@ -550,8 +623,7 @@ const dream = (() => {
   const bubble = screen.querySelector('.dream-bubble');
   const scene = screen.querySelector('.dream-stage');
   const waveHand = screen.querySelector('.dream-wave');
-  const portal = document.querySelector('.dream-portal');
-  const outline = portal.querySelector('polygon');
+  const journey = document.querySelector('.dream-journey');
   const charms = Array.from(screen.querySelectorAll('.dream-charm'));
   const cat = screen.querySelector('.cat-hit');
   const page = document.querySelectorAll('header, main, footer');
@@ -559,18 +631,13 @@ const dream = (() => {
   const storageKey = 'dhruvi-portfolio-world-visited';
   const liquid = createDreamWater(screen.querySelector('.dream-water'));
   const messages = ['Oh! A visitor!', 'Come on in ♡', "Let’s create something magical!"];
-  const heart = Array.from({length: 64}, (_, index) => {
-    const angle = 2 * Math.PI * index / 64;
-    return [16 * Math.sin(angle) ** 3,
-      -2 - (13 * Math.cos(angle) - 5 * Math.cos(2 * angle) - 2 * Math.cos(3 * angle) - Math.cos(4 * angle))];
-  });
   let open = false;
   let entering = false;
   let animation = 0;
   let handlers;
   let previousFocus;
   let previousOverflow;
-  let portalStart = 0;
+  let journeyStart = 0;
   let lastFrame = 0;
   let lastPaint = 0;
   let nextBlink = 0;
@@ -635,26 +702,13 @@ const dream = (() => {
     }
   }
 
-  function paintPortal(now) {
-    const age = now - portalStart;
-    const progress = Math.max(0, Math.min(1, (age - 210) / 1190));
-    if (age < 210) return;
-    portal.hidden = false;
-    if (previousFocus !== replay && age >= 710) document.documentElement.classList.add('dream-landing');
-    const screenWidth = innerWidth;
-    const screenHeight = innerHeight;
-    const full = Math.max(screenWidth, screenHeight) / 6;
-    const scale = .62 + progress ** 2.65 * full;
-    const points = heart.map(([x, y]) => [
-      Math.round(screenWidth / 2 + x * scale),
-      Math.round(screenHeight / 2 + y * scale)
-    ]);
-    const path = points.map(([x, y]) => x + 'px ' + y + 'px');
-    outline.setAttribute('points', points.map(point => point.join(',')).join(' '));
-    portal.style.opacity = String(Math.min(1, progress * 15) * (1 - progress ** 5));
-    screen.style.clipPath = 'polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, ' +
-      path.join(', ') + ', ' + path[0] + ', 0 0)';
-    if (age >= 1400) finish(true);
+  function paintJourney(now) {
+    const elapsed = now - journeyStart;
+    if (elapsed >= 1910 && !screen.classList.contains('journey-arrival')) {
+      screen.classList.add('journey-arrival');
+      document.documentElement.classList.add('dream-landing');
+    }
+    if (elapsed >= 2750) finish(true);
   }
 
   function tick(now) {
@@ -699,7 +753,7 @@ const dream = (() => {
       liquid.paint(now, lastPaint ? now - lastPaint : 26);
       lastPaint = now;
     }
-    if (entering) paintPortal(now);
+    if (entering) paintJourney(now);
     if (open && (motion || bubbleEnd || entering)) schedule();
   }
 
@@ -790,9 +844,8 @@ const dream = (() => {
     animation = 0;
     screen.hidden = true;
     document.documentElement.classList.remove('dream-landing');
-    portal.hidden = true;
-    screen.style.removeProperty('clip-path');
-    screen.classList.remove('is-entering', 'is-happy');
+    journey.hidden = true;
+    screen.classList.remove('is-entering', 'is-happy', 'journey-arrival');
     bubble.classList.remove('visible');
     screen.querySelectorAll('.dream-particle').forEach(node => node.remove());
     document.body.style.overflow = previousOverflow;
@@ -812,7 +865,8 @@ const dream = (() => {
       return;
     }
     entering = true;
-    portalStart = performance.now();
+    journeyStart = performance.now();
+    journey.hidden = false;
     screen.classList.add('is-happy', 'is-entering');
     wave();
     say('See you inside ♡', 1150);
